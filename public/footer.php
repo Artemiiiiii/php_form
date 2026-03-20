@@ -1,0 +1,4 @@
+<footer>
+    Футер
+</footer>
+</html>
