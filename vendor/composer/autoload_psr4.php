@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Artemii\\Form\\' => array($baseDir . '/src'),
+    'ModelClasses\\' => array($baseDir . '/app/Models/ModelClasses'),
 );

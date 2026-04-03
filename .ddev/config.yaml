@@ -1,6 +1,6 @@
 name: form
 type: php
-docroot: "public"
+docroot: public
 php_version: "8.4"
 webserver_type: nginx-fpm
 xdebug_enabled: false
@@ -11,7 +11,11 @@ database:
     version: "11.8"
 use_dns_when_possible: true
 composer_version: "2"
-web_environment: []
+web_environment:
+    - DB_HOST=db
+    - DB_NAME=db
+    - DB_USER=db
+    - DB_PASS=db
 corepack_enable: false
 
 # Key features of DDEV's config.yaml:
@@ -25,7 +29,7 @@ corepack_enable: false
 # See https://docs.ddev.com/en/stable/users/quickstart/ for more
 # information on the different project types
 
-# docroot: <relative_path> # Relative path to the directory containing sing_up.php.
+# docroot: <relative_path> # Relative path to the directory containing index.php.
 
 # php_version: "8.4"  # PHP version to use, "5.6" through "8.5"
 

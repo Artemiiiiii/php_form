@@ -1,8 +1,10 @@
 <?php
-    $title = "Головна";
-    include_once "header.php";
+    $title = 'Головна';
+    require_once '../app/Views/header.php';
+
 ?>
-<h1><?=$title?></h1>
+
+<h1>Головна</h1>
 
 <?php
-    include_once "footer.php";
+    require_once '../app/Views/footer.php';

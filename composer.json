@@ -4,10 +4,10 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Artemii\\Form\\": "src/"
+            "ModelClasses\\": "app/Models/ModelClasses"
         }
     },
     "require": {
-      "ext-mysqli": "*"
+      "ext-pdo": "*"
     }
 }

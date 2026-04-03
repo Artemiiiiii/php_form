@@ -10,8 +10,8 @@
 </head>
 <header>
     <nav>
-        <a href="index.php">Головна</a>
-        <a href="sing_up.php">Реєстрація</a>
-        <a href="sing_in.php">Вхід</a>
+        <a href="../../public/index.php">Головна</a>
+        <a href="singUpForm.php">Реєстрація</a>
+        <a href="singInForm.php">Вхід</a>
     </nav>
 </header>
