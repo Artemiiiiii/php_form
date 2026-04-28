@@ -4,7 +4,9 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "ModelClasses\\": "app/Models/ModelClasses"
+            "ModelClasses\\": "app/Models/ModelClasses",
+            "Routing\\": "app/Routing",
+            "Controllers\\": "app/Controllers"
         }
     },
     "require": {

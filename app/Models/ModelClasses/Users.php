@@ -3,12 +3,12 @@
 namespace ModelClasses;
 
 use Exception;
-use PDO;
 use PDOException;
 
 class Users
 {
-    private string $username, $email, $password;
+    protected string $username, $email, $password;
+
     public function __construct(string $username, string $email, string $password)
     {
         $this->username = $username;
@@ -16,11 +16,16 @@ class Users
         $this->password = $password;
     }
 
+    public static function conn($sql): false|\PDOStatement
+    {
+        return ConnDb::getInstance()->conn->prepare($sql);
+    }
+
     public function SetUser(): void
     {
         $sql = 'INSERT INTO users (username, email, password) VALUES (:username, :email, :password)';
         try {
-            $stmt = ConnDb::getInstance()->conn->prepare($sql);
+            $stmt = self::conn($sql);
             $stmt->execute([
                 ':username' => $this->username,
                 ':email' => $this->email,
@@ -35,7 +40,7 @@ class Users
     {
         $sql = 'SELECT * FROM users';
         try{
-            $stmt = ConnDb::getInstance()->conn->prepare($sql);
+            $stmt = self::conn($sql);
             $stmt->execute();
             $result = $stmt->fetchAll();
         } catch (PDOException $e) {
@@ -44,12 +49,12 @@ class Users
         return $result;
     }
 
-    public static function GetUserByUsername(string $username): array|false
+    public static function GetUserByPrepare(string $column, $value): array|false
     {
-        $sql = 'SELECT * FROM users WHERE username = :username';
+        $sql = "SELECT * FROM users WHERE $column = :value";
         try{
-            $stmt = ConnDb::getInstance()->conn->prepare($sql);
-            $stmt->execute([':username' => $username]);
+            $stmt = self::conn($sql);
+            $stmt->execute([':value' => $value]);
             $result = $stmt->fetch();
         } catch (PDOException $e) {
             throw new Exception("Error: " . $e->getMessage());
@@ -57,12 +62,12 @@ class Users
         return $result;
     }
 
-    public static function RemoveUserByUsername(string $username): void
+    public static function RemoveUserByPrepare($column, $value): void
     {
-        $sql = 'DELETE FROM users WHERE username = :username';
+        $sql = "DELETE FROM users WHERE $column = :value";
         try {
-            $stmt = ConnDb::getInstance()->conn->prepare($sql);
-            $stmt->execute([':username' => $username]);
+            $stmt = self::conn($sql);
+            $stmt->execute([':value' => $value]);
         } catch (PDOException $e) {
             throw new Exception("Error: " . $e->getMessage());
         }

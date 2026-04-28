@@ -7,16 +7,32 @@ namespace Composer\Autoload;
 class ComposerStaticInit64ac69800b4b6aa3833af2db29c61377
 {
     public static $prefixLengthsPsr4 = array (
+        'R' =>
+        array (
+            'Routing\\' => 8,
+        ),
         'M' =>
         array (
             'ModelClasses\\' => 13,
         ),
+        'C' =>
+        array (
+            'Controllers\\' => 12,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
+        'Routing\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/Routing',
+        ),
         'ModelClasses\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app/Models/ModelClasses',
+        ),
+        'Controllers\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/app/Controllers',
         ),
     );
 

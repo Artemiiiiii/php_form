@@ -1,4 +1,3 @@
 <footer>
-    Футер
+    <p>Футер</p>
 </footer>
-</html>
